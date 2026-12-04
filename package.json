@@ -41,7 +41,7 @@
   "devDependencies": {
     "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",
-    "@eslint/json": "2.1.1",
+    "@eslint/json": "2.1.2",
     "depcheck": "1.4.7",
     "eslint": "10.15.0",
     "globals": "17.14.0",
