@@ -5,7 +5,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import { styleMap } from "lit/directives/style-map.js";
 
 // Core HA helpers
-import type { HassEntity } from "home-assistant-js-websocket";
+import type { HassEntityState } from "home-assistant-js-websocket";
 import type { HomeAssistant } from "../../dependencies/ha";
 import { isAvailable } from "../../dependencies/ha";
 
@@ -94,7 +94,7 @@ export class GCPCustomControl extends LitElement {
   // otherwise against the state of the entity
   private _isActive(
     control: CustomControlConfig,
-    stateObj: HassEntity | undefined
+    stateObj: HassEntityState | undefined
   ): boolean {
     if (control.active_state === undefined || stateObj === undefined)
       return false;

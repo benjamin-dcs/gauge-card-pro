@@ -1,6 +1,6 @@
 import {
-  HassEntity,
-  HassEntityAttributeBase,
+  HassEntityState,
+  HassEntityStateAttributeBase,
 } from "home-assistant-js-websocket";
 import { FrontendLocaleData, NumberFormat } from "../../data/translation";
 import { EntityRegistryDisplayEntry } from "../../types";
@@ -10,11 +10,11 @@ import { round } from "./round";
  * Returns true if the entity is considered numeric based on the attributes it has
  * @param stateObj The entity state object
  */
-export const isNumericState = (stateObj: HassEntity): boolean =>
+export const isNumericState = (stateObj: HassEntityState): boolean =>
   isNumericFromAttributes(stateObj.attributes);
 
 export const isNumericFromAttributes = (
-  attributes: HassEntityAttributeBase
+  attributes: HassEntityStateAttributeBase
 ): boolean => !!attributes.unit_of_measurement || !!attributes.state_class;
 
 export const numberFormatToLocale = (
@@ -91,7 +91,7 @@ export const formatNumber = (
  * @returns An `Intl.NumberFormatOptions` object with `maximumFractionDigits` set to 0, or `undefined`
  */
 export const getNumberFormatOptions = (
-  entityState: HassEntity,
+  entityState: HassEntityState,
   entity?: EntityRegistryDisplayEntry
 ): Intl.NumberFormatOptions | undefined => {
   const precision = entity?.display_precision;

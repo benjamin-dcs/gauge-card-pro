@@ -12,7 +12,7 @@ import {
   mdiGestureTap,
   mdiPaletteOutline,
 } from "@mdi/js";
-import type { HassEntity } from "home-assistant-js-websocket";
+import type { HassEntityState } from "home-assistant-js-websocket";
 
 // Internalized external dependencies
 import { compareClimateHvacModes } from "../../dependencies/ha";
@@ -424,7 +424,7 @@ export const featuresAdjustTemperatureSchema = memoizeOne(
 export const featuresClimateFanModesSchema = memoizeOne(
   (
     language: string,
-    stateObj: HassEntity | undefined,
+    stateObj: HassEntityState | undefined,
     customizeModes: boolean
   ) =>
     [
@@ -473,7 +473,7 @@ export const featuresClimateFanModesSchema = memoizeOne(
 export const featuresClimateHvacModesSchema = memoizeOne(
   (
     language: string,
-    stateObj: HassEntity | undefined,
+    stateObj: HassEntityState | undefined,
     customizeModes: boolean
   ) =>
     [
@@ -523,7 +523,7 @@ export const featuresClimateHvacModesSchema = memoizeOne(
 export const featuresClimatePresetModesSchema = memoizeOne(
   (
     language: string,
-    stateObj: HassEntity | undefined,
+    stateObj: HassEntityState | undefined,
     customizeModes: boolean
   ) =>
     [
@@ -572,7 +572,7 @@ export const featuresClimatePresetModesSchema = memoizeOne(
 export const featuresClimateSwingModesSchema = memoizeOne(
   (
     language: string,
-    stateObj: HassEntity | undefined,
+    stateObj: HassEntityState | undefined,
     customizeModes: boolean
   ) =>
     [

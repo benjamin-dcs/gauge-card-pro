@@ -1,7 +1,7 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 
 export const supportsFeature = (
-  stateObj: HassEntity,
+  stateObj: HassEntityState,
   feature: number
 ): boolean => supportsFeatureFromAttributes(stateObj.attributes, feature);
 
