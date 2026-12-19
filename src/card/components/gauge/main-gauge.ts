@@ -23,13 +23,6 @@ import { transitionsCSS } from "../../css/transitions";
 import { renderSeveritySolid } from "../../render/severity-solid";
 
 import { GaugeBase } from "./gauge-base";
-import { MAIN_GAUGE_DEFAULT } from "../../../constants/svg/main-gauge/default";
-import { MAIN_GAUGE_EQUAL } from "../../../constants/svg/main-gauge/equal";
-
-const gaugeData = {
-  default: MAIN_GAUGE_DEFAULT.severitySolid,
-  equal: MAIN_GAUGE_EQUAL.severitySolid,
-};
 
 @customElement("gauge-card-pro-main-gauge")
 export class GaugeCardProMainGauge extends GaugeBase {
@@ -133,7 +126,7 @@ export class GaugeCardProMainGauge extends GaugeBase {
                     ? "var(--main-base-color, #ffffff)"
                     : "var(--main-base-color, var(--primary-background-color))",
                 })}
-                d=${gaugeData[layout].path}
+                d=${MAIN_GAUGE[layout].basePath}
                 clip-path=${ifDefined(this.isRounded ? "url(#main-rounding)" : undefined)}
               ></path>`
             : nothing

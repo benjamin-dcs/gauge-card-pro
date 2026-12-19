@@ -172,7 +172,7 @@ export class GaugeCardProInnerGauge extends GaugeBase {
           severityConfig?.withGradientBackground
             ? svg`
               <path
-                class="inner-base"
+                class="inner-base inner-base-${layout}"
                 d=${INNER_GAUGE[layout].basePath}
                 clip-path=${ifDefined(this.isRounded ? "url(#inner-rounding)" : undefined)}
               ></path>`
@@ -344,8 +344,15 @@ export class GaugeCardProInnerGauge extends GaugeBase {
 
         .inner-base {
           fill: none;
-          stroke-width: 5;
           stroke: var(--inner-base-color, #ffffff);
+        }
+
+        .inner-base-default {
+          stroke-width: 5;
+        }
+
+        .inner-base-equal {
+          stroke-width: 8.5;
         }
 
         .inner-severity-gauge-default {

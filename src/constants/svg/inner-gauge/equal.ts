@@ -10,7 +10,7 @@ export const INNER_GAUGE_EQUAL: InnerGaugeLayoutDefinition = {
       L-38 0
       Z`,
   },
-  basePath: "M -33.75 0 A 33.75 33.75 0 1 0 33.75 0",
+  basePath: "M -33.75 0 A 33.75 33.75 0 0 1 33.75 0",
   masks: {
     divider: {
       severity: {
