@@ -88,6 +88,7 @@ export type NeedleStrokeStyleDefinition = Partial<
 >;
 
 export type MainGaugeLayoutDefinition = {
+  basePath: string;
   minMax: {
     indicator: string;
     labelTextPath: string;

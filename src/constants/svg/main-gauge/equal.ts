@@ -1,6 +1,7 @@
 import type { MainGaugeLayoutDefinition } from "../../../card/types/types";
 
 export const MAIN_GAUGE_EQUAL: MainGaugeLayoutDefinition = {
+  basePath: "M -43.25 0 A 43.25 43.25 0 0 1 43.25 0",
   minMax: {
     indicator: `
       M -38.8 0
