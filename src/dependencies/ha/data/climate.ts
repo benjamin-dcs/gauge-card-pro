@@ -1,6 +1,6 @@
 import {
-  HassEntityAttributeBase,
-  HassEntityBase,
+  HassEntityStateAttributeBase,
+  HassEntityStateBase,
 } from "home-assistant-js-websocket";
 
 export type HvacMode =
@@ -16,8 +16,8 @@ export const CLIMATE_PRESET_NONE = "none";
 
 export type HvacAction = "off" | "heating" | "cooling" | "drying" | "idle";
 
-export type ClimateEntity = HassEntityBase & {
-  attributes: HassEntityAttributeBase & {
+export type ClimateEntity = HassEntityStateBase & {
+  attributes: HassEntityStateAttributeBase & {
     hvac_mode: HvacMode;
     hvac_modes: HvacMode[];
     hvac_action?: HvacAction;
