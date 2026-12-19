@@ -381,6 +381,13 @@ export class GaugeCardProInnerGauge extends GaugeBase {
           fill: none;
           stroke-width: 5;
         }
+
+        .label-text {
+          font-size: 5px;
+          font-weight: 600;
+          direction: ltr;
+          dominant-baseline: middle;
+        }
       `,
     ];
   }

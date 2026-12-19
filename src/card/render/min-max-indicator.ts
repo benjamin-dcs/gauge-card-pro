@@ -8,10 +8,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { MAIN_GAUGE } from "../../constants/svg/main-gauge";
 import { INNER_GAUGE } from "../../constants/svg/inner-gauge";
 
-import type {
-  InnerMinMaxIndicator,
-  MainMinMaxIndicator,
-} from "../types/indicators";
+import type { MinMaxIndicator } from "../types/indicators";
 import type { AnimationSpeed, Gauge, Layout } from "../types/types";
 import { DEFAULTS } from "../../constants/defaults";
 
@@ -20,21 +17,37 @@ const defaultShape = (gauge: Gauge, layout: Layout) =>
     ? MAIN_GAUGE[layout].minMax.indicator
     : INNER_GAUGE[layout].minMax.indicator;
 
+const labelTextPath = (
+  gauge: Gauge,
+  layout: Layout,
+  hasInner: boolean
+): string | undefined => {
+  if (gauge === "inner") return INNER_GAUGE[layout].minMax.labelTextPath;
+  return hasInner
+    ? MAIN_GAUGE[layout].minMax.labelTextPathWithInner
+    : MAIN_GAUGE[layout].minMax.labelTextPath;
+};
+
 export function renderMinMaxIndicator(
   gauge: Gauge,
   layout: Layout,
   type: "min" | "max",
   isRounded: boolean,
   animationSpeed: AnimationSpeed,
-  opts: MainMinMaxIndicator | InnerMinMaxIndicator
+  opts: MinMaxIndicator
 ): SVGTemplateResult {
   const { angle, customColor, opacity, customShape, label } = opts;
   const _angle = type === "min" ? angle : angle * -1;
 
+  // Layouts without a label text path for this gauge don't support labels
+  const labelPath = label
+    ? labelTextPath(gauge, layout, label.hasInner)
+    : undefined;
+
   let labelTextAngle: number;
   let labelTextStartOffset: string;
 
-  if (label) {
+  if (labelPath) {
     labelTextAngle = type === "min" ? _angle - 5 : _angle + 5;
     labelTextStartOffset = type === "min" ? "100%" : "0%";
   }
@@ -60,7 +73,7 @@ export function renderMinMaxIndicator(
       </g>
 
       ${
-        label
+        label && labelPath
           ? svg`
           <g
             class=${classMap({
@@ -72,11 +85,7 @@ export function renderMinMaxIndicator(
             >
             <path
               id="${gauge}-${type}-indicator-label-path"
-              d="${
-                label.hasInner
-                  ? MAIN_GAUGE[layout].minMax.labelTextPathWithInner
-                  : MAIN_GAUGE[layout].minMax.labelTextPath
-              }"
+              d="${labelPath}"
               style=${styleMap({
                 fill: "none",
               })}>
@@ -90,6 +99,9 @@ export function renderMinMaxIndicator(
                 fill:
                   label.customColor ?? DEFAULTS.ui.minMaxIndicators.labelColor,
                 "text-anchor": type === "min" ? "end" : undefined,
+                stroke: `var(--${gauge}-${type}-indicator-label-stroke-color)`,
+                "stroke-width": `var(--${gauge}-${type}-indicator-label-stroke-width)`,
+                "paint-order": "stroke",
               })}
               dominant-baseline="middle"
             >

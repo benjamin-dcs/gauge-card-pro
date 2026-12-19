@@ -8,6 +8,7 @@ import { isArraySorted } from "../utils";
 import { mainGaugeSchema as _mainGaugeSchema } from "./mainGaugeSchema";
 import { localize } from "../../utils/localize";
 import z from "zod";
+import { hasTemplate } from "../../dependencies/ha/common/string/has-template";
 
 export function renderMainGaugeTab(ctx: EditorRenderContext, config) {
   const hass = ctx.hass;
@@ -55,6 +56,8 @@ export function renderMainGaugeTab(ctx: EditorRenderContext, config) {
   const mainGaugeSchema = _mainGaugeSchema(
     language,
     config.entity,
+    !hasTemplate(config.min),
+    !hasTemplate(config.max),
     hasSegments,
     showSeverityGaugeOptions,
     showGradientBackgroundOptions,

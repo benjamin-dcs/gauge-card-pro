@@ -12,10 +12,11 @@ import type {
   DraftInnerMinMaxIndicator,
   DraftMainMinMaxIndicator,
   InnerSetpoint,
-  MainMinMaxIndicator,
+  MinMaxIndicator,
   MainSetpoint,
 } from "../types/indicators";
-import type { Gauge } from "../types/types";
+import type { Gauge, Layout } from "../types/types";
+import { INNER_GAUGE } from "../../constants/svg/inner-gauge";
 import { isValidSvgPath } from "../../dependencies/is-svg-path/valid-svg-path";
 
 function getValidatedSvgPath(
@@ -98,7 +99,8 @@ export function getMinMaxIndicator(
   hass: HomeAssistant,
   getValue: GetValueFn,
   getLightDarkModeColor: GetLightDarkModeColorFn,
-  hasInnerGauge: boolean
+  hasInnerGauge: boolean,
+  layout: Layout
 ): DraftMainMinMaxIndicator | DraftInnerMinMaxIndicator | undefined {
   const indicator = `${element}_indicator` as const;
   const base = getMinMaxIndicatorSetpointBase(
@@ -126,8 +128,13 @@ export function getMinMaxIndicator(
     number | undefined;
   opts.opacity = opacity;
 
-  if (isMain) {
-    const hasLabel = config?.[prefixPath]?.label ?? false;
+  // The main gauge supports labels in every layout; the inner gauge only in
+  // layouts that define a label text path for it (currently `equal`).
+  const supportsLabel =
+    isMain || INNER_GAUGE[layout].minMax.labelTextPath !== undefined;
+
+  if (supportsLabel) {
+    const hasLabel = getValueFromPath(config, `${prefixPath}.label`) ?? false;
     if (hasLabel) {
       let value = base.value;
       const precision = getValueFromPath(config, `${prefixPath}.precision`) as
@@ -138,11 +145,11 @@ export function getMinMaxIndicator(
       }
       const text = formatNumberToLocal(hass, value);
 
-      const mainOpts = opts as Omit<MainMinMaxIndicator, "angle">;
-      mainOpts.label = {
+      const labelOpts = opts as Omit<MinMaxIndicator, "angle">;
+      labelOpts.label = {
         text: text!,
         customColor: getLightDarkModeColor(
-          `${indicator}.label_color` as TemplateKey
+          `${prefixPath}.label_color` as TemplateKey
         ),
         hasInner: hasInnerGauge,
       };

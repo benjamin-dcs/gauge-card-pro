@@ -39,7 +39,7 @@ export interface ProcessConfigUpdateContext {
   usesGradientBackground(gauge: Gauge): boolean;
 
   header?: string;
-  layout: Layout;
+  gaugeLayout: Layout;
   needleStyle: NeedleStyle;
   featureEntity?: string;
   enabledFeaturePages?: Feature[];
@@ -112,6 +112,7 @@ export interface ComputeDataContext {
   readonly mainGradientResolution?: string | number;
 
   readonly hasInnerGauge: boolean;
+  readonly gaugeLayout: Layout;
   readonly innerMode?: InnerGaugeMode;
   readonly innerSeverityColorMode?: SeverityColorMode;
   readonly hasInnerGradient?: boolean;
@@ -170,6 +171,7 @@ export interface RenderGaugeContext {
   readonly mainGaugeData?: MainGaugeData;
 
   readonly hasInnerGauge: boolean;
+  readonly gaugeLayout: Layout;
   readonly innerMode?: InnerGaugeMode;
   readonly innerSetpoint?: DraftInnerSetpoint;
 

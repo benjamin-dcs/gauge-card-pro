@@ -93,7 +93,8 @@ function computeValues(card: ComputeDataContext) {
     card.hass,
     card.getValueBound,
     card.getLightDarkModeColorBound,
-    card.hasInnerGauge
+    card.hasInnerGauge,
+    card.gaugeLayout
   ) as DraftMainMinMaxIndicator;
   card.mainMaxIndicator = getMinMaxIndicator(
     "main",
@@ -102,7 +103,8 @@ function computeValues(card: ComputeDataContext) {
     card.hass,
     card.getValueBound,
     card.getLightDarkModeColorBound,
-    card.hasInnerGauge
+    card.hasInnerGauge,
+    card.gaugeLayout
   ) as DraftMainMinMaxIndicator;
   card.mainSetpoint = getSetpoint(
     "main",
@@ -122,7 +124,8 @@ function computeValues(card: ComputeDataContext) {
       card.hass,
       card.getValueBound,
       card.getLightDarkModeColorBound,
-      card.hasInnerGauge
+      card.hasInnerGauge,
+      card.gaugeLayout
     ) as DraftInnerMinMaxIndicator;
     card.innerMaxIndicator = getMinMaxIndicator(
       "inner",
@@ -131,7 +134,8 @@ function computeValues(card: ComputeDataContext) {
       card.hass,
       card.getValueBound,
       card.getLightDarkModeColorBound,
-      card.hasInnerGauge
+      card.hasInnerGauge,
+      card.gaugeLayout
     ) as DraftInnerMinMaxIndicator;
     card.innerSetpoint = getSetpoint(
       "inner",

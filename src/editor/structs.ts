@@ -65,6 +65,10 @@ const innerMinMaxIndicatorStruct = object({
   value: optional(union([number(), string()])),
   attribute: optional(string()),
   opacity: optional(number()),
+  // Labels are only rendered for the `equal` layout
+  label: optional(boolean()),
+  label_color: optional(union([string(), lightDarkModeColorStruct])),
+  precision: optional(number()),
 });
 
 const iconStruct = object({

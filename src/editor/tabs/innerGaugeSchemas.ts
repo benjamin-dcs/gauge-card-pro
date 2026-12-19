@@ -16,13 +16,18 @@ export const innerGaugeSchema = memoizeOne(
   (
     hass: string,
     entity: string | undefined,
+    showMin: boolean,
+    showMax: boolean,
     hasSegments: boolean,
     showSeverityGaugeOptions: boolean,
     showGradientBackgroundOptions: boolean,
     showGradientOptions: boolean,
     minIndicatorType: string | undefined,
+    hasMinIndicatorLabel: boolean,
     maxIndicatorType: string | undefined,
-    setpointType: string | undefined
+    hasMaxIndicatorLabel: boolean,
+    setpointType: string | undefined,
+    supportsIndicatorLabels: boolean
   ) =>
     [
       {
@@ -35,20 +40,34 @@ export const innerGaugeSchema = memoizeOne(
             name: "attribute",
             selector: { attribute: { entity_id: entity } },
           },
-          {
-            type: "grid",
-            column_min_width: "100px",
-            schema: [
-              {
-                name: "min",
-                selector: { number: { mode: "box", step: "any" } },
-              },
-              {
-                name: "max",
-                selector: { number: { mode: "box", step: "any" } },
-              },
-            ],
-          },
+          // min/max are hidden when set as a template in YAML: a number box
+          // can't show or edit a template.
+          ...(showMin || showMax
+            ? [
+                {
+                  type: "grid",
+                  column_min_width: "100px",
+                  schema: [
+                    ...(showMin
+                      ? [
+                          {
+                            name: "min",
+                            selector: { number: { mode: "box", step: "any" } },
+                          },
+                        ]
+                      : []),
+                    ...(showMax
+                      ? [
+                          {
+                            name: "max",
+                            selector: { number: { mode: "box", step: "any" } },
+                          },
+                        ]
+                      : []),
+                  ],
+                },
+              ]
+            : []),
           {
             type: "grid",
             name: "",
@@ -207,6 +226,7 @@ export const innerGaugeSchema = memoizeOne(
             name: "min_indicator",
             iconPath: mdiGaugeEmpty,
             type: "expandable",
+            expanded: minIndicatorType !== undefined,
             flatten: false,
             schema: [
               {
@@ -282,27 +302,59 @@ export const innerGaugeSchema = memoizeOne(
                     },
                   ]
                 : []),
-              {
-                name: "color",
-                selector: { template: {} },
-              },
-              {
-                name: "opacity",
-                selector: {
-                  number: {
-                    mode: "slider",
-                    min: 0,
-                    max: 1,
-                    step: 0.01,
-                  },
-                },
-              },
+              ...(minIndicatorType !== undefined
+                ? [
+                    {
+                      name: "color",
+                      selector: { template: {} },
+                    },
+                    {
+                      name: "opacity",
+                      selector: {
+                        number: {
+                          mode: "slider",
+                          min: 0,
+                          max: 1,
+                          step: 0.01,
+                        },
+                      },
+                    },
+                    ...(supportsIndicatorLabels
+                      ? [
+                          {
+                            name: "label",
+                            selector: { boolean: {} },
+                          },
+                          ...(hasMinIndicatorLabel
+                            ? [
+                                {
+                                  name: "label_color",
+                                  selector: { template: {} },
+                                },
+                                {
+                                  name: "precision",
+                                  selector: {
+                                    number: {
+                                      mode: "slider",
+                                      step: 1,
+                                      min: 0,
+                                      max: 3,
+                                    },
+                                  },
+                                },
+                              ]
+                            : []),
+                        ]
+                      : []),
+                  ]
+                : []),
             ],
           },
           {
             name: "max_indicator",
             iconPath: mdiGaugeFull,
             type: "expandable",
+            expanded: maxIndicatorType !== undefined,
             flatten: false,
             schema: [
               {
@@ -378,21 +430,52 @@ export const innerGaugeSchema = memoizeOne(
                     },
                   ]
                 : []),
-              {
-                name: "color",
-                selector: { template: {} },
-              },
-              {
-                name: "opacity",
-                selector: {
-                  number: {
-                    mode: "slider",
-                    min: 0,
-                    max: 1,
-                    step: 0.01,
-                  },
-                },
-              },
+              ...(maxIndicatorType !== undefined
+                ? [
+                    {
+                      name: "color",
+                      selector: { template: {} },
+                    },
+                    {
+                      name: "opacity",
+                      selector: {
+                        number: {
+                          mode: "slider",
+                          min: 0,
+                          max: 1,
+                          step: 0.01,
+                        },
+                      },
+                    },
+                    ...(supportsIndicatorLabels
+                      ? [
+                          {
+                            name: "label",
+                            selector: { boolean: {} },
+                          },
+                          ...(hasMaxIndicatorLabel
+                            ? [
+                                {
+                                  name: "label_color",
+                                  selector: { template: {} },
+                                },
+                                {
+                                  name: "precision",
+                                  selector: {
+                                    number: {
+                                      mode: "slider",
+                                      step: 1,
+                                      min: 0,
+                                      max: 3,
+                                    },
+                                  },
+                                },
+                              ]
+                            : []),
+                        ]
+                      : []),
+                  ]
+                : []),
             ],
           },
           {

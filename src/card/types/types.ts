@@ -124,6 +124,8 @@ export type MainGaugeMarkersLayoutDefinition = {
 export type InnerGaugeLayoutDefinition = {
   minMax: {
     indicator: string;
+    /** Only layouts that support min/max indicator labels on the inner gauge define this */
+    labelTextPath?: string;
   };
   basePath: string;
   masks: {
