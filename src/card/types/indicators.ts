@@ -5,21 +5,20 @@
 type MinMaxIndicatorLabel = {
   text: string;
   customColor?: string;
+  /** Main gauge only: the label path moves outward when an inner gauge is shown */
   hasInner: boolean;
 };
-type MinMaxIndicator<
-  TLabel extends MinMaxIndicatorLabel | undefined = MinMaxIndicatorLabel,
-> = {
+export type MinMaxIndicator = {
   angle: number;
   customColor?: string;
   opacity?: number;
   customShape?: string;
-} & (TLabel extends MinMaxIndicatorLabel
-  ? { label?: TLabel }
-  : { label?: never });
+  /** Main gauge: any layout. Inner gauge: `equal` layout only. */
+  label?: MinMaxIndicatorLabel;
+};
 
-export type MainMinMaxIndicator = MinMaxIndicator<MinMaxIndicatorLabel>;
-export type InnerMinMaxIndicator = MinMaxIndicator<undefined>;
+export type MainMinMaxIndicator = MinMaxIndicator;
+export type InnerMinMaxIndicator = MinMaxIndicator;
 
 export type DraftMainMinMaxIndicator = {
   value: number;

@@ -29,7 +29,7 @@ function configureGeneral(
 ) {
   card.header = config.header ?? undefined;
 
-  card.layout = config.layout ?? DEFAULTS.ui.layout;
+  card.gaugeLayout = config.layout ?? DEFAULTS.ui.layout;
   card.needleStyle = config.needle_style ?? DEFAULTS.ui.needleStyle;
 
   // Features
@@ -139,7 +139,7 @@ function setMainGaugeConfig(
   config: GaugeCardProCardConfig
 ) {
   card.mainGaugeConfig = {
-    layout: card.layout,
+    layout: card.gaugeLayout,
     mode: card.hasMainNeedle
       ? card.hasMainGradient
         ? "gradient-arc"
@@ -164,7 +164,7 @@ function setInnerGaugeConfig(
 ) {
   if (card.hasInnerGauge) {
     card.innerGaugeConfig = {
-      layout: card.layout,
+      layout: card.gaugeLayout,
       mode:
         card.innerMode === "severity"
           ? "severity"

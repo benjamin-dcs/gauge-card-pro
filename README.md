@@ -160,7 +160,7 @@ If you find **Gauge Card Pro** useful, consider supporting its development:
 |               |                                                |                      | • `template`: Template that returns a number                                 | ✔️                                                                          |
 | `color`       | [string or map<sup>1</sup>](#1-color-examples) | `rgb(255, 255, 255)` | Color of the min or max indicator                                            |                                                                             |
 | `opacity`     | number                                         | 0.8                  | Opacity of the min or max indicator                                          |                                                                             |
-| `label`       | boolean                                        | false                | Enables a label indicating the value (main gauge only)                       |                                                                             |
+| `label`       | boolean                                        | false                | Enables a label indicating the value (inner gauge: `equal` layout only)      |                                                                             |
 | `label_color` | string                                         | `#111111`            | Color of the label                                                           |                                                                             |
 | `precision`   | number                                         | Optional             | Amount of decimals to round the label to                                     |                                                                             |
 
@@ -429,29 +429,37 @@ card_mod | uix:
 
 Note on the needle stroke variables: the `ha` needle style ships its own default needle strokes, while the `default` needle style has none. These variables always take priority over a style's default, per property — so under `needle_style: ha`, setting only `--main-needle-stroke-color` recolors the stroke while keeping the style's default width. Set `--<needle>-stroke-width: 0` to remove a style's default stroke entirely. Custom needle shapes (`shapes.main_needle`, `shapes.inner_needle` and the setpoint shapes) never receive a style's default stroke, but these variables still apply to them.
 
-| CSS variable                           | Description                                                              |
-| :------------------------------------- | :----------------------------------------------------------------------- |
-| `--main-base-color`                    | Background color of solid base layer behind severity gauge               |
-| `--main-severity-marker`               | Color of main severity gauge marker                                      |
-| `--main-needle-stroke-color`           | Stroke color of main needle                                              |
-| `--main-needle-stroke-width`           | Stroke width of main needle                                              |
-| `--main-min-indicator-stroke-color`    | Stroke color of main min indicator                                       |
-| `--main-min-indicator-stroke-width`    | Stroke width of main min indicator                                       |
-| `--main-max-indicator-stroke-color`    | Stroke color of main max indicator                                       |
-| `--main-max-indicator-stroke-width`    | Stroke width of main max indicator                                       |
-| `--main-setpoint-text-color`           | Text color of main setpoint label                                        |
-| `--main-setpoint-bg-color`             | Background color of main setpoint label                                  |
-| `--main-setpoint-needle-stroke-color`  | Stroke color of main setpoint needle                                     |
-| `--main-setpoint-needle-stroke-width`  | Stroke width of main setpoint needle                                     |
-| `--inner-base-color`                   | Background color of solid base layer behind severity gradient background |
-| `--inner-needle-stroke-color`          | Stroke color of inner needle                                             |
-| `--inner-needle-stroke-width`          | Stroke width of inner needle                                             |
-| `--inner-min-indicator-stroke-color`   | Stroke color of inner min indicator                                      |
-| `--inner-min-indicator-stroke-width`   | Stroke width of inner min indicator                                      |
-| `--inner-max-indicator-stroke-color`   | Stroke color of inner max indicator                                      |
-| `--inner-max-indicator-stroke-width`   | Stroke width of inner max indicator                                      |
-| `--inner-setpoint-needle-stroke-color` | Stroke color of inner setpoint needle                                    |
-| `--inner-setpoint-needle-stroke-width` | Stroke width of inner setpoint needle                                    |
+| CSS variable                               | Description                                                              |
+| :----------------------------------------- | :----------------------------------------------------------------------- |
+| `--main-base-color`                        | Background color of solid base layer behind severity gauge               |
+| `--main-severity-marker`                   | Color of main severity gauge marker                                      |
+| `--main-needle-stroke-color`               | Stroke color of main needle                                              |
+| `--main-needle-stroke-width`               | Stroke width of main needle                                              |
+| `--main-min-indicator-stroke-color`        | Stroke color of main min indicator                                       |
+| `--main-min-indicator-stroke-width`        | Stroke width of main min indicator                                       |
+| `--main-max-indicator-stroke-color`        | Stroke color of main max indicator                                       |
+| `--main-max-indicator-stroke-width`        | Stroke width of main max indicator                                       |
+| `--main-min-indicator-label-stroke-color`  | Stroke color of main min indicator label                                 |
+| `--main-min-indicator-label-stroke-width`  | Stroke width of main min indicator label                                 |
+| `--main-max-indicator-label-stroke-color`  | Stroke color of main max indicator label                                 |
+| `--main-max-indicator-label-stroke-width`  | Stroke width of main max indicator label                                 |
+| `--main-setpoint-text-color`               | Text color of main setpoint label                                        |
+| `--main-setpoint-bg-color`                 | Background color of main setpoint label                                  |
+| `--main-setpoint-needle-stroke-color`      | Stroke color of main setpoint needle                                     |
+| `--main-setpoint-needle-stroke-width`      | Stroke width of main setpoint needle                                     |
+| `--inner-base-color`                       | Background color of solid base layer behind severity gradient background |
+| `--inner-needle-stroke-color`              | Stroke color of inner needle                                             |
+| `--inner-needle-stroke-width`              | Stroke width of inner needle                                             |
+| `--inner-min-indicator-stroke-color`       | Stroke color of inner min indicator                                      |
+| `--inner-min-indicator-stroke-width`       | Stroke width of inner min indicator                                      |
+| `--inner-max-indicator-stroke-color`       | Stroke color of inner max indicator                                      |
+| `--inner-max-indicator-stroke-width`       | Stroke width of inner max indicator                                      |
+| `--inner-min-indicator-label-stroke-color` | Stroke color of inner min indicator label (`equal` layout only)          |
+| `--inner-min-indicator-label-stroke-width` | Stroke width of inner min indicator label (`equal` layout only)          |
+| `--inner-max-indicator-label-stroke-color` | Stroke color of inner max indicator label (`equal` layout only)          |
+| `--inner-max-indicator-label-stroke-width` | Stroke width of inner max indicator label (`equal` layout only)          |
+| `--inner-setpoint-needle-stroke-color`     | Stroke color of inner setpoint needle                                    |
+| `--inner-setpoint-needle-stroke-width`     | Stroke width of inner setpoint needle                                    |
 
 ### YAML structure - Showing is as possible and/or typical usage
 
@@ -499,10 +507,16 @@ inner:
     type: entity | number | template
     value: sensor.min_today
     color: "#aaa" | template | light-dark-mode object
+    label: true | false # equal layout only
+    label_color: "#aaa" | template | light-dark-mode object
+    precision: 1;
   max_indicator:
     type: entity | number | template
     value: sensor.max_today
     color: "#aaa" | template | light-dark-mode object
+    label: true | false # equal layout only
+    label_color: "#aaa" | template | light-dark-mode object
+    precision: 1;
 marker: true | false
 min_indicator:
   type: entity | number | template

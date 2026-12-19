@@ -3,12 +3,15 @@ import {
   GaugeSegmentSchemaFrom,
   GaugeSegmentSchemaPos,
 } from "../../card/types/types";
+import type { Layout } from "../../card/types/types";
+import { INNER_GAUGE } from "../../constants/svg/inner-gauge";
 import type { EditorRenderContext } from "../types";
 import {
   enableInnerSchema,
   innerGaugeSchema as _innerGaugeSchema,
 } from "./innerGaugeSchemas";
 import { DEFAULTS } from "../../constants/defaults";
+import { hasTemplate } from "../../dependencies/ha/common/string/has-template";
 import { html, nothing } from "lit";
 import { localize } from "../../utils/localize";
 import { isArraySorted } from "../utils";
@@ -63,19 +66,32 @@ export function renderInnerGaugeTab(ctx: EditorRenderContext, config) {
     const showGradientOptions = ["static", "needle"].includes(inner_mode);
 
     const minIndicatorType = config.inner?.min_indicator?.type ?? undefined;
+    const hasMinIndicatorLabel = config.inner?.min_indicator?.label ?? false;
     const maxIndicatorType = config.inner?.max_indicator?.type ?? undefined;
+    const hasMaxIndicatorLabel = config.inner?.max_indicator?.label ?? false;
     const setpointType = config.inner?.setpoint?.type ?? undefined;
+
+    // Inner min/max indicator labels are only available for layouts that
+    // define a label text path for the inner gauge (currently `equal`).
+    const layout: Layout = config.layout ?? DEFAULTS.ui.layout;
+    const supportsIndicatorLabels =
+      INNER_GAUGE[layout].minMax.labelTextPath !== undefined;
 
     innerGaugeSchema = _innerGaugeSchema(
       language,
       config.entity2,
+      !hasTemplate(config.inner?.min),
+      !hasTemplate(config.inner?.max),
       hasSegments,
       showSeverityGaugeOptions,
       showGradientBackgroundOptions,
       showGradientOptions,
       minIndicatorType,
+      hasMinIndicatorLabel,
       maxIndicatorType,
-      setpointType
+      hasMaxIndicatorLabel,
+      setpointType,
+      supportsIndicatorLabels
     );
   }
 

@@ -9,6 +9,8 @@ export const mainGaugeSchema = memoizeOne(
   (
     language: string,
     entity: string | undefined,
+    showMin: boolean,
+    showMax: boolean,
     hasSegments: boolean,
     showSeverityGaugeOptions: boolean,
     showGradientBackgroundOptions: boolean,
@@ -24,20 +26,34 @@ export const mainGaugeSchema = memoizeOne(
       name: "attribute",
       selector: { attribute: { entity_id: entity } },
     },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "min",
-          selector: { number: { mode: "box", step: "any" } },
-        },
-        {
-          name: "max",
-          selector: { number: { mode: "box", step: "any" } },
-        },
-      ],
-    },
+    // min/max are hidden when set as a template in YAML: a number box can't
+    // show or edit a template.
+    ...(showMin || showMax
+      ? [
+          {
+            type: "grid",
+            name: "",
+            schema: [
+              ...(showMin
+                ? [
+                    {
+                      name: "min",
+                      selector: { number: { mode: "box", step: "any" } },
+                    },
+                  ]
+                : []),
+              ...(showMax
+                ? [
+                    {
+                      name: "max",
+                      selector: { number: { mode: "box", step: "any" } },
+                    },
+                  ]
+                : []),
+            ],
+          },
+        ]
+      : []),
     {
       type: "grid",
       name: "",

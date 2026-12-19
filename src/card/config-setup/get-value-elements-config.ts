@@ -15,7 +15,7 @@ export function getValueElementsConfig(
   config: GaugeCardProCardConfig
 ): ValueElementsConfig | undefined {
   return {
-    layout: card.layout,
+    layout: card.gaugeLayout,
     needle_style: card.needleStyle,
     mainNeedle: getMainNeedleConfig(card),
     innerNeedle: getInnerNeedleConfig(card),
@@ -43,7 +43,7 @@ function getMainNeedleConfig(
     return undefined;
   }
 
-  const needles = NEEDLES[card.needleStyle][card.layout];
+  const needles = NEEDLES[card.needleStyle][card.gaugeLayout];
   const key = !card.hasInnerGauge
     ? "normal"
     : isInnerNeedleMode(card.innerMode)
@@ -52,7 +52,7 @@ function getMainNeedleConfig(
 
   return {
     svg: needles.main[key],
-    stroke: NEEDLE_STROKES[card.needleStyle][card.layout]?.main?.[key],
+    stroke: NEEDLE_STROKES[card.needleStyle][card.gaugeLayout]?.main?.[key],
   };
 }
 
@@ -66,7 +66,7 @@ function getInnerNeedleConfig(
   const key = card.innerMode === "on_main" ? "onMain" : "normal";
 
   return {
-    svg: NEEDLES[card.needleStyle][card.layout].inner[key],
-    stroke: NEEDLE_STROKES[card.needleStyle][card.layout]?.inner?.[key],
+    svg: NEEDLES[card.needleStyle][card.gaugeLayout].inner[key],
+    stroke: NEEDLE_STROKES[card.needleStyle][card.gaugeLayout]?.inner?.[key],
   };
 }
