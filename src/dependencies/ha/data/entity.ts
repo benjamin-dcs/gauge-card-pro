@@ -1,4 +1,4 @@
-import { HassEntity } from "home-assistant-js-websocket";
+import { HassEntityState } from "home-assistant-js-websocket";
 import { computeDomain } from "../common/entity/compute_domain";
 
 export const UNAVAILABLE = "unavailable";
@@ -9,7 +9,7 @@ export const OFF = "off";
 
 const OFF_STATES = [UNAVAILABLE, UNKNOWN, OFF];
 
-export function isActive(stateObj: HassEntity) {
+export function isActive(stateObj: HassEntityState) {
   const domain = computeDomain(stateObj.entity_id);
   const state = stateObj.state;
 
@@ -40,19 +40,19 @@ export function isActive(stateObj: HassEntity) {
   }
 }
 
-export function isAvailable(stateObj: HassEntity) {
+export function isAvailable(stateObj: HassEntityState) {
   return stateObj.state !== UNAVAILABLE;
 }
 
-export function isOff(stateObj: HassEntity) {
+export function isOff(stateObj: HassEntityState) {
   return stateObj.state === OFF;
 }
 
-export function isUnknown(stateObj: HassEntity) {
+export function isUnknown(stateObj: HassEntityState) {
   return stateObj.state === UNKNOWN;
 }
 
-export function getEntityPicture(stateObj: HassEntity) {
+export function getEntityPicture(stateObj: HassEntityState) {
   return (
     (stateObj.attributes.entity_picture_local as string | undefined) ||
     stateObj.attributes.entity_picture

@@ -2,8 +2,8 @@ import type {
   Auth,
   Connection,
   HassConfig,
-  HassEntities,
-  HassEntity,
+  HassEntityStates,
+  HassEntityState,
   HassServices,
   HassServiceTarget,
   MessageBase,
@@ -169,7 +169,7 @@ export interface HomeAssistant {
   auth: Auth;
   connection: Connection;
   connected: boolean;
-  states: HassEntities;
+  states: HassEntityStates;
   entities: { [id: string]: EntityRegistryDisplayEntry };
   devices: { [id: string]: DeviceRegistryEntry };
   areas: { [id: string]: AreaRegistryEntry };
@@ -220,13 +220,13 @@ export interface HomeAssistant {
     integration?: string | string[],
     configFlow?: boolean
   ): Promise<LocalizeFunc>;
-  formatEntityState(stateObj: HassEntity, state?: string): string;
+  formatEntityState(stateObj: HassEntityState, state?: string): string;
   formatEntityAttributeValue(
-    stateObj: HassEntity,
+    stateObj: HassEntityState,
     attribute: string,
     value?: any
   ): string;
-  formatEntityAttributeName(stateObj: HassEntity, attribute: string): string;
+  formatEntityAttributeName(stateObj: HassEntityState, attribute: string): string;
 }
 
 export type Constructor<T = any> = new (...args: any[]) => T;
