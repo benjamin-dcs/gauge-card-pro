@@ -488,6 +488,9 @@ export class GaugeCardProEditor
       ) {
         config = deleteKey(config, "inner.min_indicator.value").result;
       }
+      if (config.inner?.min_indicator?.type === undefined) {
+        config = deleteKey(config, "inner.min_indicator").result;
+      }
 
       // Inner Max indicator
       if (
@@ -495,6 +498,9 @@ export class GaugeCardProEditor
         this._config?.inner?.max_indicator?.type
       ) {
         config = deleteKey(config, "inner.max_indicator.value").result;
+      }
+      if (config.inner?.max_indicator?.type === undefined) {
+        config = deleteKey(config, "inner.max_indicator").result;
       }
 
       // Inner Setpoint

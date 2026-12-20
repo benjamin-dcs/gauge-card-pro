@@ -121,7 +121,9 @@ export class GaugeCardProCard extends LitElement implements LovelaceCard {
 
   header?: string;
 
-  layout: Layout = DEFAULTS.ui.layout;
+  /** Gauge layout (`default` / `equal`). Not named `layout`: Home Assistant's
+   *  hui-card assigns its own `layout` property to every card element. */
+  gaugeLayout: Layout = DEFAULTS.ui.layout;
   needleStyle: NeedleStyle = DEFAULTS.ui.needleStyle;
 
   // Features
