@@ -2,7 +2,6 @@
 import type { PropertyValues } from "lit";
 import { css, html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { assert } from "superstruct";
 import { styleMap } from "lit/directives/style-map.js";
 import { z } from "zod";
@@ -381,21 +380,6 @@ export class GaugeCardProEditor
           ? renderAdvancedTab(this._editorContext, config)
           : nothing
       }
-      <ha-alert alert-type="info" .title=${localize(this._lang!, "need_help")}>
-        <br />
-        <div>${unsafeHTML(localize(this._lang!, "need_help_description"))}</div>
-        <div class="actions">
-          <a
-            href="https://chatgpt.com/g/g-698c7177f22481919cb8260f05134f25-gauge-card-pro-assistant"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            <ha-button size="small">
-              ${localize(this._lang!, "open_assistant")}
-            </ha-button>
-          </a>
-        </div>
-      </ha-alert>
       <ha-form-constant
         .label=${`${localize(this._lang!, "thanks_for_using_gcp")} (v${VERSION})`}
         .schema=${{ value: undefined }}
