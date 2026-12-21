@@ -67,7 +67,7 @@ export function getValueAndValueText(
     } else {
       return { value: value, valueText: templateValueText as string };
     }
-  } else if (templateValue || attribute) {
+  } else if (templateValue !== undefined || attribute) {
     valueText = formatNumberToLocal(hass, value) ?? "";
   } else if (entity) {
     valueText = formatEntityToLocal(hass, entity) ?? "";
