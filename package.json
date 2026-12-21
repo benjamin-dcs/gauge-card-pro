@@ -44,7 +44,7 @@
     "@eslint/json": "2.1.2",
     "depcheck": "1.4.7",
     "eslint": "10.17.0",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "jiti": "2.7.0",
     "rolldown": "1.5.1",
     "prettier": "3.10.3",
