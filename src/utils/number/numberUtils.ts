@@ -32,6 +32,21 @@ export class NumberUtils {
   }
 
   /**
+   * Rounds a value to the given number of decimals.
+   *
+   * `Math.round(-0.4)` is `-0`, which `Intl.NumberFormat` prints as "-0".
+   * Adding `0` turns `-0` into `0`, so a value rounded to zero has no sign.
+   *
+   * @param value - The value to round.
+   * @param precision - The number of decimals.
+   * @returns The rounded value, never `-0`.
+   */
+  static roundToPrecision(value: number, precision: number): number {
+    const factor = 10 ** precision;
+    return Math.round(value * factor) / factor + 0;
+  }
+
+  /**
    * Converts a value to a number if possible, otherwise returns a provided default.
    *
    * @param value - The value to convert.

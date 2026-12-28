@@ -140,8 +140,7 @@ export function getMinMaxIndicator(
       const precision = getValueFromPath(config, `${prefixPath}.precision`) as
         number | undefined;
       if (precision !== undefined) {
-        const factor = 10 ** precision;
-        value = Math.round(value * factor) / factor;
+        value = NumberUtils.roundToPrecision(value, precision);
       }
       const text = formatNumberToLocal(hass, value);
 
@@ -190,8 +189,7 @@ export function getSetpoint(
       const precision = getValueFromPath(config, "setpoint.precision") as
         number | undefined;
       if (precision !== undefined) {
-        const factor = 10 ** precision;
-        value = Math.round(value * factor) / factor;
+        value = NumberUtils.roundToPrecision(value, precision);
       }
       const text = formatNumberToLocal(hass, value);
 
