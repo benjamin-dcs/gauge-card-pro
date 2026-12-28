@@ -79,6 +79,26 @@ describe("isNumeric", () => {
   });
 });
 
+describe("roundToPrecision", () => {
+  it("rounds to the given decimals", () => {
+    expect(NumberUtils.roundToPrecision(1.26, 1)).toBe(1.3);
+  });
+
+  it("rounds to integer with precision 0", () => {
+    expect(NumberUtils.roundToPrecision(2.6, 0)).toBe(3);
+  });
+
+  it("keeps the sign of negative values", () => {
+    expect(NumberUtils.roundToPrecision(-1.26, 1)).toBe(-1.3);
+  });
+
+  // Math.round(-0.4) is -0, which is displayed as "-0"
+  it("does not return negative zero", () => {
+    expect(NumberUtils.roundToPrecision(-0.4, 0)).toBe(0);
+    expect(NumberUtils.roundToPrecision(-0.04, 1)).toBe(0);
+  });
+});
+
 describe("toNumberOrDefault", () => {
   it("return number if number", () => {
     const result = NumberUtils.toNumberOrDefault(123, 0);
