@@ -1,11 +1,13 @@
 import * as en from "../translations/en.json";
 import * as en_GB from "../translations/en-GB.json";
 import * as ar from "../translations/ar.json";
+import * as hu from "../translations/hu.json";
 
 const languages: Record<string, unknown> = {
   en,
   "en-GB": en_GB,
   ar,
+  hu,
 };
 
 const DEFAULT_LANG = "en";
